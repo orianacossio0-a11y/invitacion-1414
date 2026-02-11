@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>🔒 Acceso privado</title>
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background: #ffdde1;
+  text-align:center;
+  padding:40px;
+}
+
+.card{
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  width:350px;
+  margin:auto;
+  box-shadow:0 0 20px rgba(0,0,0,0.2);
+}
+
+button{
+  padding:10px 20px;
+  border:none;
+  border-radius:10px;
+  margin:10px;
+  cursor:pointer;
+  font-size:16px;
+}
+
+#noBtn{
+  position:absolute;
+}
+.option{
+  background:#ffe6ea;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSICA -->
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 🔒 LOCK -->
+<div class="card" id="lockScreen">
+  <h2>🔒 Acceso privado</h2>
+  <p>Ingresá la contraseña</p>
+  <input type="password" id="password">
+  <br><br>
+  <button onclick="checkPassword()">Entrar</button>
+</div>
+
+<!-- 💌 INVITACION -->
+<div class="card" id="invitation" style="display:none;">
+  <h1>💌</h1>
+  <h2>Xio</h2>
+  <p>¿Querés ser mi San Valentín a distancia?</p>
+  <button onclick="showDate()">💖 SÍ 💖</button>
+  <button id="noBtn" onmouseover="moveNo()">No</button>
+</div>
+
+<!-- 🌙 PLAN -->
+<div class="card" id="datePlan" style="display:none;">
+  <h2>Nuestra cita virtual 💕</h2>
+  <p>Elegí lo que más te guste hacer:</p>
+
+  <button class="option" onclick="showMovies()">🎬 Ver película juntas</button>
+  <button class="option" onclick="showGames()">🎮 Noche de juegos</button>
+  <button class="option" onclick="showTalk()">💬 Charlar toda la noche</button>
+</div>
+
+<!-- 🎬 PELIS -->
+<div class="card" id="movies" style="display:none;">
+  <h2>Película juntas 🍿</h2>
+  <p>Abrimos esto y vemos algo juntas:</p>
+  <a href="https://www.teleparty.com/" target="_blank">👉 Teleparty (Netflix/Disney)</a>
+</div>
+
+<!-- 🎮 JUEGOS -->
+<div class="card" id="games" style="display:none;">
+  <h2>Noche de juegos 🎮</h2>
+  <a href="https://skribbl.io/" target="_blank">🎨 Dibujar (skribbl)</a><br><br>
+  <a href="https://playingcards.io/" target="_blank">🃏 Juegos de mesa</a>
+</div>
+
+<!-- 💬 PREGUNTAS -->
+<div class="card" id="talk" style="display:none;">
+  <h2>Preguntas para toda la noche 💬</h2>
+  <p>💖 ¿Cuál fue el momento en que te diste cuenta que te gustaba?</p>
+  <p>💖 ¿Qué viaje soñamos hacer juntas?</p>
+  <p>💖 ¿Cuál sería nuestra cita perfecta?</p>
+  <p>💖 ¿Qué te hace sentir más querida?</p>
+  <p>💖 ¿Qué recuerdo nuestro te hace sonreír siempre?</p>
+</div>
+
+<script>
+function checkPassword(){
+  var pass = document.getElementById("password").value;
+  if(pass == "teamo"){
+    document.getElementById("lockScreen").style.display="none";
+    document.getElementById("invitation").style.display="block";
+    document.getElementById("music").play();
+  } else {
+    alert("Clave incorrecta 😢");
+  }
+}
+
+function moveNo(){
+  var btn = document.getElementById("noBtn");
+  btn.style.top = Math.random()*400 + "px";
+  btn.style.left = Math.random()*400 + "px";
+}
+
+function showDate(){
+  document.getElementById("invitation").style.display="none";
+  document.getElementById("datePlan").style.display="block";
+}
+
+function showMovies(){
+  document.getElementById("datePlan").style.display="none";
+  document.getElementById("movies").style.display="block";
+}
+
+function showGames(){
+  document.getElementById("datePlan").style.display="none";
+  document.getElementById("games").style.display="block";
+}
+
+function showTalk(){
+  document.getElementById("datePlan").style.display="none";
+  document.getElementById("talk").style.display="block";
+}
+</script>
+
+</body>
+</html>
