@@ -1,141 +1,319 @@
 <!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8">
-<title>🔒 Acceso privado</title>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Invitación San Valentín</title>
+    <style>
+      :root {
+        --bg: #fff0f5;
+        --card: #ffffff;
+        --primary: #ff4f8b;
+        --primary-dark: #e03b75;
+        --text: #48263a;
+        --muted: #8f6177;
+      }
 
-<style>
-body{
-  font-family: Arial, sans-serif;
-  background: #ffdde1;
-  text-align:center;
-  padding:40px;
-}
+      * {
+        box-sizing: border-box;
+      }
 
-.card{
-  background:white;
-  padding:30px;
-  border-radius:20px;
-  width:350px;
-  margin:auto;
-  box-shadow:0 0 20px rgba(0,0,0,0.2);
-}
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+        background: radial-gradient(circle at top, #ffd9e8, var(--bg) 45%);
+        color: var(--text);
+      }
 
-button{
-  padding:10px 20px;
-  border:none;
-  border-radius:10px;
-  margin:10px;
-  cursor:pointer;
-  font-size:16px;
-}
+      main {
+        max-width: 430px;
+        min-height: 100vh;
+        margin: 0 auto;
+        padding: 20px 14px 28px;
+        display: grid;
+        place-items: center;
+      }
 
-#noBtn{
-  position:absolute;
-}
-.option{
-  background:#ffe6ea;
-}
-</style>
-</head>
+      .card {
+        width: 100%;
+        background: var(--card);
+        border-radius: 22px;
+        padding: 22px 16px;
+        box-shadow: 0 14px 26px rgba(224, 59, 117, 0.18);
+        text-align: center;
+      }
 
-<body>
+      .hidden {
+        display: none;
+      }
 
-<!-- 🎵 MUSICA -->
-<audio id="music" loop>
-  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
-</audio>
+      h1,
+      h2 {
+        margin: 0 0 12px;
+      }
 
-<!-- 🔒 LOCK -->
-<div class="card" id="lockScreen">
-  <h2>🔒 Acceso privado</h2>
-  <p>Ingresá la contraseña</p>
-  <input type="password" id="password">
-  <br><br>
-  <button onclick="checkPassword()">Entrar</button>
-</div>
+      p {
+        margin: 0 0 14px;
+      }
 
-<!-- 💌 INVITACION -->
-<div class="card" id="invitation" style="display:none;">
-  <h1>💌</h1>
-  <h2>Xio</h2>
-  <p>¿Querés ser mi San Valentín a distancia?</p>
-  <button onclick="showDate()">💖 SÍ 💖</button>
-  <button id="noBtn" onmouseover="moveNo()">No</button>
-</div>
+      .muted {
+        color: var(--muted);
+      }
 
-<!-- 🌙 PLAN -->
-<div class="card" id="datePlan" style="display:none;">
-  <h2>Nuestra cita virtual 💕</h2>
-  <p>Elegí lo que más te guste hacer:</p>
+      .lock {
+        margin: 16px auto;
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+      }
 
-  <button class="option" onclick="showMovies()">🎬 Ver película juntas</button>
-  <button class="option" onclick="showGames()">🎮 Noche de juegos</button>
-  <button class="option" onclick="showTalk()">💬 Charlar toda la noche</button>
-</div>
+      .digit {
+        width: 58px;
+        height: 58px;
+        border-radius: 14px;
+        border: 2px solid #ffc3d8;
+        font-size: 24px;
+        text-align: center;
+        font-weight: 600;
+        color: var(--text);
+        background: #fff;
+      }
 
-<!-- 🎬 PELIS -->
-<div class="card" id="movies" style="display:none;">
-  <h2>Película juntas 🍿</h2>
-  <p>Abrimos esto y vemos algo juntas:</p>
-  <a href="https://www.teleparty.com/" target="_blank">👉 Teleparty (Netflix/Disney)</a>
-</div>
+      .btn {
+        border: none;
+        border-radius: 14px;
+        padding: 13px 16px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        width: 100%;
+      }
 
-<!-- 🎮 JUEGOS -->
-<div class="card" id="games" style="display:none;">
-  <h2>Noche de juegos 🎮</h2>
-  <a href="https://skribbl.io/" target="_blank">🎨 Dibujar (skribbl)</a><br><br>
-  <a href="https://playingcards.io/" target="_blank">🃏 Juegos de mesa</a>
-</div>
+      .btn-primary {
+        background: var(--primary);
+        color: #fff;
+      }
 
-<!-- 💬 PREGUNTAS -->
-<div class="card" id="talk" style="display:none;">
-  <h2>Preguntas para toda la noche 💬</h2>
-  <p>💖 ¿Cuál fue el momento en que te diste cuenta que te gustaba?</p>
-  <p>💖 ¿Qué viaje soñamos hacer juntas?</p>
-  <p>💖 ¿Cuál sería nuestra cita perfecta?</p>
-  <p>💖 ¿Qué te hace sentir más querida?</p>
-  <p>💖 ¿Qué recuerdo nuestro te hace sonreír siempre?</p>
-</div>
+      .btn-primary:active {
+        background: var(--primary-dark);
+      }
 
-<script>
-function checkPassword(){
-  var pass = document.getElementById("password").value;
-  if(pass == "teamo"){
-    document.getElementById("lockScreen").style.display="none";
-    document.getElementById("invitation").style.display="block";
-    document.getElementById("music").play();
-  } else {
-    alert("Clave incorrecta 😢");
-  }
-}
+      .question-box {
+        position: relative;
+        min-height: 220px;
+      }
 
-function moveNo(){
-  var btn = document.getElementById("noBtn");
-  btn.style.top = Math.random()*400 + "px";
-  btn.style.left = Math.random()*400 + "px";
-}
+      .actions {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-top: 8px;
+      }
 
-function showDate(){
-  document.getElementById("invitation").style.display="none";
-  document.getElementById("datePlan").style.display="block";
-}
+      #yesBtn,
+      #noBtn {
+        width: 45%;
+        min-width: 120px;
+      }
 
-function showMovies(){
-  document.getElementById("datePlan").style.display="none";
-  document.getElementById("movies").style.display="block";
-}
+      #noBtn {
+        position: absolute;
+        right: 12px;
+        bottom: 28px;
+        background: #ffd6e4;
+        color: #7e2c4f;
+      }
 
-function showGames(){
-  document.getElementById("datePlan").style.display="none";
-  document.getElementById("games").style.display="block";
-}
+      #countdown {
+        margin: 12px 0;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 1px;
+      }
 
-function showTalk(){
-  document.getElementById("datePlan").style.display="none";
-  document.getElementById("talk").style.display="block";
-}
-</script>
+      .options {
+        display: grid;
+        gap: 10px;
+        margin-top: 14px;
+      }
 
-</body>
+      .option {
+        border: 2px solid #ffb7cf;
+        border-radius: 14px;
+        padding: 14px 12px;
+        background: #fff7fa;
+        color: var(--text);
+        font-size: 15px;
+        font-weight: 600;
+      }
+
+      .option:disabled {
+        opacity: 0.5;
+      }
+
+      #unlockMessage {
+        font-weight: 600;
+        color: #a13763;
+      }
+
+      @media (min-width: 500px) {
+        .card {
+          padding: 28px 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="card" id="lockScreen">
+        <h1>🔒 Candado del amor</h1>
+        <p class="muted">Deslizá los 4 dígitos hasta formar el código.</p>
+
+        <div class="lock" aria-label="Candado de 4 dígitos">
+          <select class="digit" aria-label="dígito 1">
+            <option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option>
+          </select>
+          <select class="digit" aria-label="dígito 2">
+            <option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option>
+          </select>
+          <select class="digit" aria-label="dígito 3">
+            <option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option>
+          </select>
+          <select class="digit" aria-label="dígito 4">
+            <option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option>
+          </select>
+        </div>
+
+        <button class="btn btn-primary" id="unlockBtn">Desbloquear</button>
+        <p id="lockMessage" class="muted"></p>
+      </section>
+
+      <section class="card hidden question-box" id="questionScreen">
+        <h2>💘 Pregunta importante</h2>
+        <p>¿Querés ser mi San Valentín?</p>
+        <div class="actions">
+          <button class="btn btn-primary" id="yesBtn">Sí 💖</button>
+          <button class="btn" id="noBtn">No 🙈</button>
+        </div>
+      </section>
+
+      <section class="card hidden" id="dateScreen">
+        <h2>✨ Plan para nuestra cita</h2>
+        <p class="muted">Las opciones se habilitan a las 00:00 del 14 de febrero.</p>
+
+        <p id="countdown">00:00:00:00</p>
+        <p id="unlockMessage">Falta un poquito 💌</p>
+
+        <div class="options">
+          <button class="option" disabled>🎬 Maratón de películas románticas</button>
+          <button class="option" disabled>🍝 Cena especial + videollamada</button>
+          <button class="option" disabled>🎮 Noche de juegos y retos</button>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const CORRECT_CODE = "2601";
+      const lockMessage = document.getElementById("lockMessage");
+      const lockScreen = document.getElementById("lockScreen");
+      const questionScreen = document.getElementById("questionScreen");
+      const dateScreen = document.getElementById("dateScreen");
+      const digits = [...document.querySelectorAll(".digit")];
+      const noBtn = document.getElementById("noBtn");
+      const yesBtn = document.getElementById("yesBtn");
+      const countdown = document.getElementById("countdown");
+      const unlockMessage = document.getElementById("unlockMessage");
+      const optionButtons = [...document.querySelectorAll(".option")];
+
+      function getSelectedCode() {
+        return digits.map((digit) => digit.value).join("");
+      }
+
+      function unlockLockScreen() {
+        const code = getSelectedCode();
+
+        if (code === CORRECT_CODE) {
+          lockScreen.classList.add("hidden");
+          questionScreen.classList.remove("hidden");
+        } else {
+          lockMessage.textContent = "Código incorrecto, intentá otra vez 🥺";
+        }
+      }
+
+      function moveNoButton() {
+        const container = questionScreen.getBoundingClientRect();
+        const btnRect = noBtn.getBoundingClientRect();
+
+        const maxX = container.width - btnRect.width - 12;
+        const maxY = container.height - btnRect.height - 12;
+
+        const newX = Math.max(6, Math.floor(Math.random() * maxX));
+        const newY = Math.max(55, Math.floor(Math.random() * maxY));
+
+        noBtn.style.left = `${newX}px`;
+        noBtn.style.top = `${newY}px`;
+      }
+
+      function getTargetDate() {
+        const now = new Date();
+        let year = now.getFullYear();
+        let target = new Date(year, 1, 14, 0, 0, 0);
+
+        if (now >= target) {
+          year += 1;
+          target = new Date(year, 1, 14, 0, 0, 0);
+        }
+
+        return target;
+      }
+
+      function formatCountdown(diff) {
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        return [days, hours, mins, secs]
+          .map((unit) => String(unit).padStart(2, "0"))
+          .join(":");
+      }
+
+      function activateOptions() {
+        optionButtons.forEach((btn) => {
+          btn.disabled = false;
+        });
+        unlockMessage.textContent = "¡Ya es 14 de febrero! Elegí nuestro plan 💖";
+      }
+
+      function startCountdown() {
+        const target = getTargetDate();
+
+        const timer = setInterval(() => {
+          const now = new Date();
+          const diff = target - now;
+
+          if (diff <= 0) {
+            countdown.textContent = "00:00:00:00";
+            activateOptions();
+            clearInterval(timer);
+            return;
+          }
+
+          countdown.textContent = formatCountdown(diff);
+        }, 1000);
+      }
+
+      document.getElementById("unlockBtn").addEventListener("click", unlockLockScreen);
+      noBtn.addEventListener("pointerdown", moveNoButton);
+      noBtn.addEventListener("mouseover", moveNoButton);
+      yesBtn.addEventListener("click", () => {
+        questionScreen.classList.add("hidden");
+        dateScreen.classList.remove("hidden");
+        startCountdown();
+      });
+    </script>
+  </body>
 </html>
